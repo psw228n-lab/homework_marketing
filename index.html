@@ -49,7 +49,10 @@
     <aside class="source-panel" id="source-panel" aria-labelledby="source-title">
       <div class="source-heading">
         <div><h1 id="source-title">마크다운 원본</h1><p>문제와 문항을 붙여 넣어 시험지를 만드세요.</p></div>
-        <button class="button neutral compact" id="load-sample" type="button">예제</button>
+        <div class="source-actions">
+          <button class="button neutral compact" id="load-sample" type="button">예제</button>
+          <button class="button neutral compact" id="collapse-source" type="button" aria-label="마크다운 원본 접기" aria-controls="source-panel" aria-expanded="true">접기</button>
+        </div>
       </div>
       <div class="editor">
         <div class="editor-bar"><label for="source"><svg><use href="#i-code"/></svg> Markdown</label><button class="text-button" id="clear-source" type="button">비우기</button></div>
@@ -66,7 +69,10 @@
     </aside>
     <section class="preview-panel" id="preview-panel" aria-labelledby="preview-title">
       <div class="preview-header">
-        <div class="preview-title"><h2 id="preview-title">시험지 미리보기</h2><span id="exam-meta">A4 · 2단 · 6문제</span></div>
+        <div class="preview-title">
+          <button class="button neutral compact reopen-source" id="reopen-source" type="button" aria-controls="source-panel" aria-expanded="false"><svg><use href="#i-code"/></svg>마크다운 펼치기</button>
+          <h2 id="preview-title">시험지 미리보기</h2><span id="exam-meta">A4 · 2단 · 6문제</span>
+        </div>
         <div class="page-controls">
           <div class="pager" aria-label="페이지 이동">
             <button class="square" id="previous" type="button" aria-label="이전 페이지" title="이전 페이지"><svg class="rotate"><use href="#i-chevron"/></svg></button>

@@ -11,6 +11,7 @@
   const toast = byId("toast");
   const toolButtons = [...document.querySelectorAll("[data-tool].tool")];
   const panelButtons = [...document.querySelectorAll(".mobile-tabs [data-panel]")];
+  const mobileLayout = matchMedia("(max-width: 720px)");
   const storageKey = "exam-studio:work:1";
   const history = [];
   const brushes = {
@@ -45,6 +46,7 @@
     source.value = ExamSheet.sample;
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
+      workspace.classList.toggle("source-collapsed", saved?.sourceCollapsed === true);
       if (typeof saved?.draft === "string") source.value = saved.draft;
       if (typeof saved?.model?.source === "string" && saved.model.pages?.length) {
         const rebuilt = build(saved.model.source);
@@ -69,7 +71,10 @@
     clearTimeout(saveTimer);
     const status = byId("save-status").querySelector("span");
     try {
-      localStorage.setItem(storageKey, JSON.stringify({ draft: source.value, model, pageIndex }));
+      localStorage.setItem(storageKey, JSON.stringify({
+        draft: source.value, model, pageIndex,
+        sourceCollapsed: workspace.classList.contains("source-collapsed"),
+      }));
       status.textContent = "이 브라우저에 저장됨";
     } catch {
       status.textContent = "브라우저 저장 공간을 사용할 수 없음";
@@ -95,6 +100,13 @@
     workspace.dataset.panel = panel;
     for (const button of panelButtons) button.setAttribute("aria-pressed", String(button.dataset.panel === panel));
     if (panel === "preview") updatePaperSize();
+  }
+
+  function setSourceCollapsed(collapsed) {
+    workspace.classList.toggle("source-collapsed", collapsed);
+    updatePaperSize();
+    save();
+    byId(collapsed ? "reopen-source" : "source").focus();
   }
 
   const activePage = () => model.pages[pageIndex];
@@ -415,6 +427,15 @@
     save();
     source.focus();
   });
+  byId("collapse-source").addEventListener("click", () => {
+    if (mobileLayout.matches) {
+      setPanel("preview");
+      panelButtons.find(button => button.dataset.panel === "preview").focus();
+    } else {
+      setSourceCollapsed(true);
+    }
+  });
+  byId("reopen-source").addEventListener("click", () => setSourceCollapsed(false));
   byId("create").addEventListener("click", () => {
     if (gesture) return;
     try {
